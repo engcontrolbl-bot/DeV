@@ -1,0 +1,5 @@
+{
+  "name": "Edu Master",
+  "description": "A web-based exam preparation platform that mirrors the functionality of a native Android app. It features a study section with PDF support, a comprehensive MCQ section with practice and test modes, and a dashboard for tracking progress. The app is designed to work offline using browser storage and includes an AI-powered question generator using the Gemini API.",
+  "requestFramePermissions": []
+}

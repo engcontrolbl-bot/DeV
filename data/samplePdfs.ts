@@ -1,0 +1,23 @@
+import { getPdfs, savePdf } from '../services/storageService';
+
+// Sample PDF 1: A simple one-page document.
+const samplePdf1Base64 = "JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFIvTGFuZyhlbi1VUykgPj4KZW5kb2JqCjIgMCBvYmoKPDwvVHlwZS9QYWdlcy9Db3VudCAxL0tpZHNbMyAwIFJdPj4KZW5kb2JqCjMgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNTk1IDg0Ml0vQ3JvcEJveFswIDAgNTk1IDg0Ml0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4vUHJvY1NldFsvUERGL1RleHRdPj4vQ29udGVudHMgNCAwIFI+PgplbmRvYmoKNCAwIG9iago8PC9MZW5ndGggNjg+PgpzdHJlYW0KQkQKQlQgMCBUZgo0OC4xODIgNzYxLjczMiBUZCAvRjEgMTIgVGYgKENoYXB0ZXIgMSBQcmVwYXJhdGlvbikgVGoKRVQKQkMgUVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYT4+CmVuZG9iago2IDAgb2JqCjw8L0NyZWF0b3IoQ2hyb21pdW0pL1Byb2R1Y2VyKEtpb3QpL0NyZWF0aW9uRGF0ZShEOjIwMjQwNzE0MDkyNDQ3KzAwJzAwJyk+PgplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNzAgMDAwMDAgbiAKMDAwMDAwMDA5MyAwMDAwIG4gCjAwMDAwMDAyMzEgMDAwMDAgbiAKMDAwMDAwMDMzNiAwMDAwIG4gCjAwMDAwMDA0MDMgMDAwMDAgbiAKdHJhaWxlcgo8PC9TaXplIDcvUm9vdCAxIDAgUi9JbmZvIDYgMCBSL0lEIFs8NTc4YTY5NGRhYTc5MzM0NmQ0NDRlMGFkYjc5MTgxODc+PDU3OGE2OTRkYWE3OTMzNDZkNDQ0ZTBhZGI3OTE4MTg3Pl0+PgpzdGFydHhyZWYKNTAwCjUlRU9GCg==";
+// Corrected Base64 for a "Chapter 2" PDF. The original was corrupted.
+const samplePdf2Base64 = "JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFIvTGFuZyhlbi1VUykgPj4KZW5kb2JqCjIgMCBvYmoKPDwvVHlwZS9QYWdlcy9Db3VudCAxL0tpZHNbMyAwIFJdPj4KZW5kb2JqCjMgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNTk1IDg0Ml0vQ3JvcEJveFswIDAgNTk1IDg0Ml0vUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4vUHJvY1NldFsvUERGL1RleHRdPj4vQ29udGVudHMgNCAwIFI+PgplbmRvYmoKNCAwIG9iago8PC9MZW5ndGggNzA+PgpzdHJlYW0KQkQKQlQgMCBUZgo0OC4xODIgNzYxLjczMiBUZCAvRjEgMTIgVGYgKENoYXB0ZXIgMiBJbnRlcm1lZGlhdGUpIFRqCkVUCkJDIFFUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2E+PgplbmRvYmoKNiAwIG9iago8PC9DcmVhdG9yKENocm9taXVtKS9Qcm9kdWNlcihLaW90KS9DcmVhdGlvbkRhdGUoRDoyMDI0MDcxNTEwMTAxMCswMCcwMCcpPj4KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDcwIDAwMDAwIG4gCjAwMDAwMDAwOTMgMDAwMDAgbiAKMDAwMDAwMDIzMyAwMDAwMCBuIAowMDAwMDAwMzM4IDAwMDAwIG4gCjAwMDAwMDA0MDcgMDAwMDAgbiAKdHJhaWxlcgo8PC9TaXplIDcvUm9vdCAxIDAgUi9JbmZvIDYgMCBSL0lEIFs8ZTU5MjAwNzM1YjQzZmUyMTM4NGUyOWU2ZmJlZDY3ZGI+PGU1OTIwMDczNWI0M2ZlMjEzODRlMjllNmZiZWQ2N2RiPl0+PgpzdGFydHhyZWYKNTAyCiUlRU9GCg==";
+
+export const samplePdfs = {
+    1: `data:application/pdf;base64,${samplePdf1Base64}`,
+    2: `data:application/pdf;base64,${samplePdf2Base64}`
+};
+
+export const initializeSamplePdfs = () => {
+    const existingPdfs = getPdfs();
+    let updated = false;
+    for (const chapterId in samplePdfs) {
+        const id = parseInt(chapterId, 10);
+        if (!existingPdfs[id]) {
+            savePdf(id, samplePdfs[id as keyof typeof samplePdfs]);
+            updated = true;
+        }
+    }
+};
